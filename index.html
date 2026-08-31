@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilal Safdar — HOD Data Analytics | Forex & PSX Analyst | ML Forecasting</title>
+<meta name="description" content="Bilal Safdar — Head of Department, Data Analytics at Shekhali Data Analytix & AI Hub. Fundamental & technical analysis across Forex and PSX, powered by proprietary machine-learning forecasting models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071019'/%3E%3Cpath d='M14 44 L26 30 L34 38 L50 18' stroke='%2316e0a1' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%23f5b942'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#04070d; --bg2:#060c17; --panel:rgba(255,255,255,.035);
+  --line:rgba(120,160,200,.14); --txt:#e9f0f8; --mut:#8fa0b5;
+  --grn:#16e0a1; --red:#ff5c6c; --gold:#f5b942; --blue:#4da3ff;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --rad:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(22,224,161,.25)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grn);font-weight:600;margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--grn))}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.15;letter-spacing:.2px;margin-bottom:16px}
+h2 em{font-style:italic;color:var(--gold)}
+.lead{color:var(--mut);font-size:17px;max-width:640px}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:.35s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(4,8,15,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700}
+.logo .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#0b1b2b,#071019);border:1px solid var(--line)}
+.logo .mark svg{width:22px;height:22px}
+.logo b{font-size:15px;letter-spacing:.4px}
+.logo small{display:block;font-size:10px;color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.nav-links{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mut)}
+.nav-links a{position:relative;padding:6px 0;transition:.25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--grn);border-radius:2px;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--txt)}
+.nav-links a.active::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:14.5px;transition:.3s;cursor:pointer;border:1px solid transparent}
+.btn-grn{background:linear-gradient(135deg,#16e0a1,#0bbf8a);color:#03231a;box-shadow:0 8px 26px rgba(22,224,161,.28)}
+.btn-grn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(22,224,161,.4)}
+.btn-ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--grn);color:var(--grn)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--txt)}
+.burger span{display:block;width:20px;height:2px;background:var(--txt);margin:4px 0;border-radius:2px;transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden}
+#heroChart{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(1100px 480px at 18% 8%,rgba(22,224,161,.10),transparent 60%),
+  radial-gradient(900px 420px at 88% 90%,rgba(245,185,66,.07),transparent 60%),
+  linear-gradient(180deg,rgba(4,7,13,.55),rgba(4,7,13,.88) 70%,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center;width:100%}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(22,224,161,.35);border-radius:999px;background:rgba(22,224,161,.07);font-size:12.5px;color:#aef3dd;letter-spacing:.06em;font-weight:600;margin-bottom:22px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(22,224,161,.7);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(22,224,161,0)}100%{box-shadow:0 0 0 0 rgba(22,224,161,0)}}
+h1{font-family:var(--serif);font-size:clamp(44px,7vw,84px);line-height:1.02;font-weight:600;letter-spacing:.3px}
+h1 .grad{background:linear-gradient(100deg,#16e0a1 10%,#9ef0d4 45%,#f5b942 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:24px 0 8px;font-size:clamp(16px,1.6vw,19px);color:#c6d4e4;max-width:560px}
+.hero-sub b{color:var(--txt)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 30px}
+.tag{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+.tag i{color:var(--gold);font-style:normal;margin-right:5px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px;max-width:520px}
+.stat{border:1px solid var(--line);border-radius:var(--rad);padding:18px 16px;background:rgba(8,14,24,.55);backdrop-filter:blur(6px)}
+.stat b{font-size:27px;font-family:var(--serif);color:var(--grn);display:block;line-height:1.1}
+.stat.gold b{color:var(--gold)}
+.stat span{font-size:12px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+/* hero side card */
+.term{border:1px solid var(--line);border-radius:22px;background:rgba(7,12,21,.78);backdrop-filter:blur(12px);box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
+.term-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.term-head .l{display:flex;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%}
+.term-title{font-size:12.5px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+#miniChart{display:block;width:100%;height:220px}
+.term-foot{display:flex;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.term-foot b{color:var(--txt)}
+.up{color:var(--grn)} .dn{color:var(--red)}
+
+/* ---------- TICKER ---------- */
+.ticker-band{border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:13px 0;position:relative;z-index:3}
+.ticker{display:flex;gap:44px;width:max-content;animation:scroll 40s linear infinite}
+.ticker:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.tk{display:flex;gap:10px;align-items:baseline;font-size:13.5px;white-space:nowrap}
+.tk s{text-decoration:none;color:var(--mut);font-weight:600;letter-spacing:.05em}
+.tk b{font-variant-numeric:tabular-nums;color:var(--txt)}
+.tk i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
+
+/* ---------- CARDS GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.card{border:1px solid var(--line);border-radius:var(--rad);padding:30px 26px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:.35s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--grn),transparent);opacity:0;transition:.35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(22,224,161,.4);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card:hover::before{opacity:1}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;background:rgba(22,224,161,.09);border:1px solid rgba(22,224,161,.25)}
+.ico.gd{background:rgba(245,185,66,.09);border-color:rgba(245,185,66,.3)}
+.ico.bl{background:rgba(77,163,255,.09);border-color:rgba(77,163,255,.3)}
+.card h3{font-size:19px;margin-bottom:10px;font-family:var(--serif);font-weight:600}
+.card p{color:var(--mut);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:11.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mut)}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.about-txt p{color:#b9c7d9;margin-bottom:18px;font-size:16.5px}
+.about-txt p b{color:var(--txt)}
+.sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-top:10px}
+.profile{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);padding:30px;position:sticky;top:100px}
+.avatar{width:86px;height:86px;border-radius:22px;display:grid;place-items:center;font-family:var(--serif);font-size:32px;font-weight:700;color:#04231b;background:linear-gradient(135deg,#16e0a1,#7df0cd);margin-bottom:18px;box-shadow:0 14px 34px rgba(22,224,161,.25)}
+.profile h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.profile .role{color:var(--gold);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:4px 0 16px}
+.p-row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:14px;gap:12px}
+.p-row span{color:var(--mut);flex:none} .p-row b{font-weight:600;font-size:13.5px;text-align:right}
+.mkts{margin-top:18px}
+
+/* ---------- ML SECTION ---------- */
+.ml{background:var(--bg2);border-block:1px solid var(--line)}
+.ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:10px}
+.panel{border:1px solid var(--line);border-radius:22px;background:rgba(7,12,21,.7);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);padding:7px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;font-weight:600;transition:.25s;font-family:var(--sans)}
+.seg button.on{background:rgba(22,224,161,.12);border-color:rgba(22,224,161,.5);color:var(--grn)}
+#fcChart{display:block;width:100%;height:300px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line)}
+.metric{padding:16px 20px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric b{font-size:22px;font-family:var(--serif);color:var(--gold)}
+.metric span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.model-list{display:flex;flex-direction:column;gap:14px}
+.model{display:flex;gap:16px;border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.02);transition:.3s}
+.model:hover{border-color:rgba(245,185,66,.4);transform:translateX(6px)}
+.model .n{font-family:var(--serif);font-size:22px;color:var(--gold);min-width:38px}
+.model h4{font-size:16px;margin-bottom:4px}
+.model p{font-size:13.5px;color:var(--mut)}
+.pipe{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;align-items:center;justify-content:center}
+.pipe span{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.02)}
+.pipe b{color:var(--grn);font-size:14px}
+
+/* ---------- TIMELINE ---------- */
+.tl{margin-top:52px;position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--grn),rgba(22,224,161,.05))}
+.tl-item{position:relative;padding-bottom:42px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--grn)}
+.tl-item.gd::before{border-color:var(--gold)}
+.tl-when{font-size:12px;color:var(--grn);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.tl-item.gd .tl-when{color:var(--gold)}
+.tl-item h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:6px 0 2px}
+.tl-org{color:var(--gold);font-size:14px;font-weight:600;margin-bottom:10px}
+.tl-item p{color:var(--mut);font-size:14.5px;max-width:640px}
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 46px;margin-top:52px}
+.sk{padding:6px 0}
+.sk-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.sk-top b{font-weight:600}.sk-top span{color:var(--mut);font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0bbf8a,var(--grn));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.gd i{background:linear-gradient(90deg,#e09a1f,var(--gold))}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:52px}
+.ct-cards{display:grid;gap:14px;align-content:start}
+.ct-card{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.02);transition:.3s}
+.ct-card:hover{border-color:rgba(22,224,161,.45);transform:translateX(6px)}
+.ct-card .ico{margin:0;width:46px;height:46px;flex:none}
+.ct-card small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.ct-card b{font-size:15.5px;font-weight:600;word-break:break-all}
+form.panel{padding:28px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin:0 0 7px;font-weight:600}
+input,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--txt);font-family:var(--sans);font-size:14.5px;transition:.25s;margin-bottom:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--grn);box-shadow:0 0 0 3px rgba(22,224,161,.12)}
+textarea{resize:vertical;min-height:120px}
+.f-note{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:38px 0 30px;background:#030509}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ft small{color:var(--mut);font-size:12.5px}
+.foot-links{display:flex;gap:22px;font-size:13px;color:var(--mut)}
+.foot-links a:hover{color:var(--grn)}
+.disclaimer{max-width:760px;margin:20px auto 0;text-align:center;font-size:11.5px;color:#5d6b7e;line-height:1.6;padding:0 20px}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}.term{max-width:520px}
+  .grid{grid-template-columns:1fr 1fr}
+  .about-grid,.ml-grid,.ct-grid{grid-template-columns:1fr}
+  .profile{position:static}
+  .nav-links{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:rgba(4,8,15,.97);backdrop-filter:blur(16px);padding:26px 24px 34px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:.4s;font-size:16px}
+  .nav-links.open{transform:none}.burger{display:block}.nav-cta .btn{display:none}
+}
+@media(max-width:640px){
+  section{padding:70px 0}
+  .grid,.skills-grid,.f-row{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .stat{padding:13px 10px}.stat b{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#home">
+      <span class="mark"><svg viewBox="0 0 64 64"><path d="M14 44 L26 30 L34 38 L50 18" stroke="#16e0a1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="4.5" fill="#f5b942"/></svg></span>
+      <span><b>BILAL SAFDAR</b><small>Data Analytics · Shekhali</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#ml">ML Models</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-grn" href="#contact">Let's Talk ↗</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <canvas id="heroChart"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="pulse"></span> HOD · Data Analytics @ Shekhali Data Analytix &amp; AI Hub</span>
+      <h1>Bilal <span class="grad">Safdar</span></h1>
+      <p class="hero-sub">Financial Data Analyst turning <b>market noise into forecastable signal</b> — decoding <b>Forex</b> and the <b>Pakistan Stock Exchange (PSX)</b> through rigorous <b>fundamental</b> &amp; <b>technical analysis</b>, amplified by <b>proprietary machine-learning forecasting models</b>.</p>
+      <div class="hero-tags">
+        <span class="tag"><i>◆</i>Forex Majors, Minors &amp; Metals</span>
+        <span class="tag"><i>◆</i>PSX / KSE-100 Equities</span>
+        <span class="tag"><i>◆</i>ML Price-Forecasting Models</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-grn" href="#ml">Explore My ML Models</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="40">0</b><span>Instruments Tracked</span></div>
+        <div class="stat gold"><b data-count="8">0</b><span>Custom ML Models</span></div>
+        <div class="stat"><b data-count="120">0</b><span>Reports &amp; Dashboards</span></div>
+      </div>
+    </div>
+    <div class="term reveal">
+      <div class="term-head">
+        <span class="l"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></span>
+        <span class="term-title">XAU/USD · Model Terminal — Live</span>
+      </div>
+      <canvas id="miniChart"></canvas>
+      <div class="term-foot">
+        <span>Signal: <b class="up" id="sigTxt">BULLISH ↑</b></span>
+        <span>Model Confidence: <b id="confTxt">87.4%</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker-band"><div class="ticker" id="ticker"></div></div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-txt reveal">
+      <span class="kicker">About Me</span>
+      <h2>The Analyst Behind <em>the Numbers</em></h2>
+      <p>I'm <b>Bilal Safdar</b>, Head of the Data Analytics Department at <b>Shekhali Data Analytix &amp; AI Hub</b>, where I lead the analytics function that powers market-intelligence products across <b>global Forex markets</b> and the <b>Pakistan Stock Exchange (PSX)</b>.</p>
+      <p>My edge lies in fusion: I combine <b>fundamental analysis</b> — interest-rate differentials, central-bank policy, inflation cycles, sector earnings and balance sheets — with <b>technical analysis</b> across price action, structure, momentum and volume. On top of that foundation, I deploy my <b>own machine-learning models</b> that forecast price direction, volatility and risk, then validate every model through disciplined walk-forward backtesting.</p>
+      <p>The result: analysis that is <b>quantifiable, testable and repeatable</b> — not opinion, but engineered insight delivered through clean dashboards and decision-ready reports.</p>
+      <div class="sig">— Bilal Safdar</div>
+    </div>
+    <div class="profile reveal">
+      <div class="avatar">BS</div>
+      <h3>Bilal Safdar</h3>
+      <div class="role">HOD · Data Analytics Department</div>
+      <div class="p-row"><span>Organization</span><b>Shekhali Data Analytix &amp; AI Hub</b></div>
+      <div class="p-row"><span>Specialization</span><b>Financial Market Intelligence</b></div>
+      <div class="p-row"><span>Markets</span><b>Forex · Metals · PSX</b></div>
+      <div class="p-row"><span>Approach</span><b>Fundamental + Technical + ML</b></div>
+      <div class="p-row"><span>Phone / WhatsApp</span><b>+92 321 1833745</b></div>
+      <div class="p-row"><span>Email</span><b>shekhalidataaihub@gmail.com</b></div>
+      <div class="mkts chips">
+        <span class="chip">KSE-100</span><span class="chip">Banking</span><span class="chip">Cement</span><span class="chip">E&amp;P</span><span class="chip">Fertilizer</span><span class="chip">Power</span><span class="chip">EUR/USD</span><span class="chip">GBP/USD</span><span class="chip">USD/JPY</span><span class="chip">XAU/USD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERTISE ================= -->
+<section id="expertise" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="kicker" style="justify-content:center">What I Do</span>
+      <h2>Expertise Across <em>Two Markets</em>, One Discipline</h2>
+      <p class="lead" style="margin:0 auto">From currency pairs to KSE-100 stocks — every call is grounded in data, tested against history, and delivered with a clear risk framework.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16e0a1" stroke-width="1.8" stroke-linecap="round"><path d="M3 20h18M6 16v-5m6 5V8m6 8V5"/></svg></div>
+        <h3>Fundamental Analysis</h3>
+        <p>Macro-first research: interest-rate differentials, SBP &amp; major central-bank policy, CPI/PPI cycles, current-account flows, sector earnings and valuations for PSX-listed companies.</p>
+        <div class="chips"><span class="chip">Macro Economics</span><span class="chip">Valuation</span><span class="chip">Sector Research</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico gd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-8 4 5 7-12"/><circle cx="20" cy="4" r="1.6" fill="#f5b942" stroke="none"/></svg></div>
+        <h3>Technical Analysis</h3>
+        <p>Multi-timeframe price action: market structure, supply/demand zones, fibonacci confluence, momentum oscillators and volume profile — converted into rule-based trade plans.</p>
+        <div class="chips"><span class="chip">Price Action</span><span class="chip">Chart Patterns</span><span class="chip">Indicators</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico bl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg></div>
+        <h3>Forex Market Intelligence</h3>
+        <p>Daily coverage of majors, minors and gold: session-based analysis, news-event risk mapping, correlation studies and bias reports ready before London &amp; New York opens.</p>
+        <div class="chips"><span class="chip">Majors &amp; Minors</span><span class="chip">XAU/USD</span><span class="chip">USD/PKR</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico gd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="1.8" stroke-linecap="round"><path d="M4 21V10m8 11V3m8 18v-7"/><path d="M2 21h20"/></svg></div>
+        <h3>PSX Equity Analysis</h3>
+        <p>KSE-100 &amp; sector deep-dives — cement, banking, E&amp;P, fertilizer, power — blending earnings models, payout analysis, liquidity screens and technical trend regimes.</p>
+        <div class="chips"><span class="chip">KSE-100</span><span class="chip">Earnings Models</span><span class="chip">Screeners</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16e0a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l2.5-4 2 2.5L15 9"/></svg></div>
+        <h3>Machine-Learning Forecasting</h3>
+        <p>Proprietary models — sequence networks, gradient boosting and volatility estimators — trained, walk-forward validated and monitored on live market data with full backtest discipline.</p>
+        <div class="chips"><span class="chip">LSTM / Boosting</span><span class="chip">Backtesting</span><span class="chip">Risk Models</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico bl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 12l3-3 2.5 2L17 7"/></svg></div>
+        <h3>Dashboards &amp; Reporting</h3>
+        <p>Executive-grade Power BI &amp; Excel reporting: KPI dashboards, daily market briefs, watchlists and alert frameworks that turn raw feeds into one-glance decisions.</p>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel Automation</span><span class="chip">Market Briefs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ML MODELS ================= -->
+<section class="ml" id="ml">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="kicker" style="justify-content:center">Proprietary Technology</span>
+      <h2>My Machine-Learning <em>Forecasting Stack</em></h2>
+      <p class="lead" style="margin:0 auto">Purpose-built models trained on years of FX &amp; PSX data — validated out-of-sample, monitored live, and always paired with risk controls.</p>
+    </div>
+    <div class="ml-grid" style="margin-top:52px">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <div class="seg" id="segBtns">
+            <button data-mkt="xau" class="on">XAU/USD</button>
+            <button data-mkt="eur">EUR/USD</button>
+            <button data-mkt="kse">KSE-100</button>
+          </div>
+          <div class="legend">
+            <span><i style="background:#16e0a1"></i>Actual</span>
+            <span><i style="background:#f5b942"></i>ML Forecast</span>
+          </div>
+        </div>
+        <canvas id="fcChart"></canvas>
+        <div class="metrics">
+          <div class="metric"><b id="mAcc">—</b><span>Directional Accuracy</span></div>
+          <div class="metric"><b id="mMape">—</b><span>MAPE</span></div>
+          <div class="metric"><b id="mSharpe">—</b><span>Signal Sharpe</span></div>
+        </div>
+      </div>
+      <div class="model-list reveal">
+        <div class="model"><span class="n">01</span><div><h4>Price Forecasting Engine</h4><p>Sequence models (LSTM/GRU) + gradient boosting ensembles projecting next-session direction and target zones for FX pairs &amp; KSE-100 stocks.</p></div></div>
+        <div class="model"><span class="n">02</span><div><h4>Trend &amp; Signal Classifier</h4><p>Classification stack that labels trend, range and reversal regimes with calibrated probability scores feeding rule-based execution plans.</p></div></div>
+        <div class="model"><span class="n">03</span><div><h4>Volatility &amp; Risk Model</h4><p>ATR/GARCH-style volatility forecasts driving position sizing, stop placement and event-risk flags around high-impact news.</p></div></div>
+        <div class="model"><span class="n">04</span><div><h4>Macro-Fundamental Scorer</h4><p>Scoring framework fusing rate differentials, inflation, policy stance and PSX sector earnings into a single tradable bias score.</p></div></div>
+      </div>
+    </div>
+    <div class="pipe reveal">
+      <span>Data Ingestion</span><b>→</b><span>Cleaning &amp; ETL</span><b>→</b><span>Feature Engineering</span><b>→</b><span>Model Training</span><b>→</b><span>Walk-Forward Backtest</span><b>→</b><span>Live Dashboards &amp; Alerts</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Career</span>
+      <h2>Experience &amp; <em>Leadership</em></h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-when">Current Role</div>
+        <h3>Head of Department — Data Analytics</h3>
+        <div class="tl-org">Shekhali Data Analytix &amp; AI Hub</div>
+        <p>Leading the analytics department end-to-end: defining research methodology, building the ML forecasting stack for Forex &amp; PSX, mentoring analysts, and delivering executive dashboards, market briefs and decision-ready intelligence to stakeholders.</p>
+      </div>
+      <div class="tl-item gd reveal">
+        <div class="tl-when">Core Focus</div>
+        <h3>Lead Analyst — Forex &amp; Commodities Research</h3>
+        <div class="tl-org">Proprietary Market Coverage</div>
+        <p>Multi-timeframe technical coverage of majors and gold fused with macro-fundamental bias models; session plans, event-risk mapping and performance-tracked signal frameworks.</p>
+      </div>
+      <div class="tl-item gd reveal">
+        <div class="tl-when">Foundation</div>
+        <h3>Data Analyst — Financial Markets Practice</h3>
+        <div class="tl-org">Market Research &amp; Reporting</div>
+        <p>Built data pipelines, ETL processes and automated KPI reporting across market datasets — the engineering base on which the current ML forecasting stack runs today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" style="padding-top:30px">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="kicker" style="justify-content:center">Toolkit</span>
+      <h2>Skills &amp; <em>Technology</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="sk reveal"><div class="sk-top"><b>Technical &amp; Chart Analysis</b><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Fundamental &amp; Macro Analysis</b><span>90%</span></div><div class="bar gd"><i data-w="90"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Python for Finance</b><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Pandas · NumPy · Data Wrangling</b><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Scikit-learn · TensorFlow</b><span>86%</span></div><div class="bar gd"><i data-w="86"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>SQL &amp; Data Pipelines</b><span>84%</span></div><div class="bar"><i data-w="84"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Power BI &amp; Advanced Excel</b><span>94%</span></div><div class="bar gd"><i data-w="94"></i></div></div>
+      <div class="sk reveal"><div class="sk-top"><b>Data Storytelling &amp; Reporting</b><span>91%</span></div><div class="bar"><i data-w="91"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="kicker" style="justify-content:center">Get In Touch</span>
+      <h2>Let's Turn <em>Your Data</em> Into Decisions</h2>
+      <p class="lead" style="margin:0 auto">Market research, forecasting models, dashboards or full analytics leadership — reach out and let's talk numbers.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-cards reveal">
+        <a class="ct-card" href="https://wa.me/923211833745" target="_blank" rel="noopener">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16e0a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006.2 6.2l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span>
+          <div><small>Phone / WhatsApp</small><b>+92 321 1833745</b></div>
+        </a>
+        <a class="ct-card" href="mailto:shekhalidataaihub@gmail.com">
+          <span class="ico gd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><small>Email</small><b>shekhalidataaihub@gmail.com</b></div>
+        </a>
+        <a class="ct-card" href="https://www.linkedin.com/in/bilal-safdar-b77649404" target="_blank" rel="noopener">
+          <span class="ico bl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#4da3ff"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06C20.6 8.64 21 10.9 21 13.7V21h-4v-6.5c0-1.55-.03-3.55-2.16-3.55-2.17 0-2.5 1.7-2.5 3.44V21H9z"/></svg></span>
+          <div><small>LinkedIn</small><b>linkedin.com/in/bilal-safdar-b77649404</b></div>
+        </a>
+        <div class="ct-card" style="cursor:default">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16e0a1" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><small>Organization</small><b>Shekhali Data Analytix &amp; AI Hub</b></div>
+        </div>
+      </div>
+      <form class="panel reveal" id="ctForm">
+        <div class="f-row">
+          <div><label>Your Name</label><input id="fName" type="text" placeholder="Full name" required></div>
+          <div><label>Your Email</label><input id="fEmail" type="email" placeholder="you@company.com" required></div>
+        </div>
+        <label>Subject</label><input id="fSub" type="text" placeholder="e.g. ML forecasting for FX portfolio">
+        <label>Message</label><textarea id="fMsg" placeholder="Tell me about your project, market, or data challenge…" required></textarea>
+        <button class="btn btn-grn" type="submit" style="width:100%;justify-content:center">Send Message ✈</button>
+        <p class="f-note">Opens your email app with the message pre-filled — no data stored.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap ft">
+    <a class="logo" href="#home">
+      <span class="mark"><svg viewBox="0 0 64 64"><path d="M14 44 L26 30 L34 38 L50 18" stroke="#16e0a1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="18" r="4.5" fill="#f5b942"/></svg></span>
+      <span><b>BILAL SAFDAR</b><small>HOD · Data Analytics</small></span>
+    </a>
+    <div class="foot-links">
+      <a href="mailto:shekhalidataaihub@gmail.com">Email</a>
+      <a href="https://wa.me/923211833745" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/bilal-safdar-b77649404" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <small>© 2026 Bilal Safdar · Shekhali Data Analytix &amp; AI Hub</small>
+  </div>
+  <p class="disclaimer">Charts, prices and model metrics displayed on this page are illustrative visualizations for portfolio demonstration. Nothing here constitutes investment advice, a solicitation, or a recommendation to buy or sell any security or currency. Market figures and career statistics are editable placeholders. Trading Forex and equities involves substantial risk.</p>
+</footer>
+
+<script>
+/* ============ UTILS ============ */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+
+/* ============ NAV ============ */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=$('#burger'),navLinks=$('#navLinks');
+burger.onclick=()=>navLinks.classList.toggle('open');
+$$('#navLinks a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+/* scrollspy */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){$$('#navLinks a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-40% 0px -55% 0px'});
+$$('section[id],header[id]').forEach(s=>spy.observe(s));
+
+/* ============ REVEAL ============ */
+const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>rev.observe(el));
+
+/* ============ COUNTERS ============ */
+const cnt=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cnt.unobserve(e.target);
+  const el=e.target,t=+el.dataset.count,st=performance.now();
+  (function f(n){const p=Math.min((n-st)/1500,1),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=v+'+';if(p<1)requestAnimationFrame(f)})(st);
+}),{threshold:.5});
+$$('[data-count]').forEach(el=>cnt.observe(el));
+
+/* ============ SKILL BARS ============ */
+const sko=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');sko.unobserve(e.target)}}),{threshold:.3});
+$$('.sk').forEach(el=>sko.observe(el));
+
+/* ============ HERO CANDLESTICK CANVAS ============ */
+const hc=$('#heroChart'),hctx=hc.getContext('2d');
+let candles=[],cur,tickN=0,price=100,R=rng(987654);
+function fitHero(){const d=Math.min(devicePixelRatio||1,2);hc.width=hc.clientWidth*d;hc.height=hc.clientHeight*d;hctx.setTransform(d,0,0,d,0,0)}
+function newCandle(o){return{o:o,h:o,l:o,c:o}}
+for(let i=0;i<70;i++){const c=newCandle(price);price+=(R()-.485)*2.4;c.c=price;c.h=Math.max(c.o,c.c)+R()*1.2;c.l=Math.min(c.o,c.c)-R()*1.2;candles.push(c)}
+cur=newCandle(price);
+function step(){cur.c+=(R()-.472)*2.2;cur.h=Math.max(cur.h,cur.c);cur.l=Math.min(cur.l,cur.c);if(++tickN>9){candles.push({...cur});if(candles.length>70)candles.shift();cur=newCandle(cur.c);tickN=0}}
+function drawHero(){
+  const w=hc.clientWidth,h=hc.clientHeight;
+  const all=[...candles,cur];
+  let mn=1e9,mx=-1e9;all.forEach(c=>{mn=Math.min(mn,c.l);mx=Math.max(mx,c.h)});
+  const pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+  const y=v=>h-(v-mn)/(mx-mn)*h, cw=w/all.length, bw=Math.max(2,cw*.55);
+  hctx.clearRect(0,0,w,h);
+  hctx.strokeStyle='rgba(120,160,200,.07)';hctx.lineWidth=1;
+  for(let i=1;i<6;i++){const gy=h*i/6;hctx.beginPath();hctx.moveTo(0,gy);hctx.lineTo(w,gy);hctx.stroke()}
+  all.forEach((c,i)=>{
+    const x=i*cw+cw/2,up=c.c>=c.o;
+    hctx.strokeStyle=up?'rgba(22,224,161,.75)':'rgba(255,92,108,.75)';
+    hctx.fillStyle=up?'rgba(22,224,161,.75)':'rgba(255,92,108,.75)';
+    hctx.lineWidth=Math.max(1,cw*.09);
+    hctx.beginPath();hctx.moveTo(x,y(c.h));hctx.lineTo(x,y(c.l));hctx.stroke();
+    const t=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));
+    hctx.fillRect(x-bw/2,t,bw,Math.max(2,b-t));
+  });
+  /* last-price dashed line */
+  hctx.setLineDash([5,5]);hctx.strokeStyle='rgba(245,185,66,.5)';hctx.lineWidth=1;
+  hctx.beginPath();hctx.moveTo(0,y(cur.c));hctx.lineTo(w,y(cur.c));hctx.stroke();hctx.setLineDash([]);
+}
+fitHero();
+let lastT=0;
+(function heroLoop(t){
+  if(t-lastT>760){step();lastT=t}
+  drawHero();requestAnimationFrame(heroLoop);
+})(0);
+addEventListener('resize',fitHero);
+
+/* ============ MINI TERMINAL CHART ============ */
+(function(){
+  const cv=$('#miniChart'),ctx=cv.getContext('2d'),R2=rng(112233);
+  const data=[];let v=2380;
+  for(let i=0;i<90;i++){v+=(R2()-.46)*7+Math.sin(i/9)*2.4;data.push(v)}
+  const fc=[];let f=v;for(let i=0;i<26;i++){f+=(R2()-.38)*6;fc.push(f)}
+  function draw(){
+    const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);
+    const w=cv.clientWidth,h=cv.clientHeight,all=[...data,...fc];
+    let mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);const p=(mx-mn)*.12;mn-=p;mx+=p;
+    const y=val=>h-(val-mn)/(mx-mn)*h,x=i=>i/(all.length-1)*w;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='rgba(120,160,200,.08)';for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}
+    /* actual */
+    ctx.beginPath();data.forEach((val,i)=>i?ctx.lineTo(x(i),y(val)):ctx.moveTo(x(i),y(val)));
+    ctx.strokeStyle='#16e0a1';ctx.lineWidth=2;ctx.stroke();
+    const grd=ctx.createLinearGradient(0,0,0,h);grd.addColorStop(0,'rgba(22,224,161,.22)');grd.addColorStop(1,'rgba(22,224,161,0)');
+    ctx.lineTo(x(data.length-1),h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grd;ctx.fill();
+    /* forecast */
+    ctx.beginPath();ctx.setLineDash([6,5]);ctx.moveTo(x(data.length-1),y(data[data.length-1]));
+    fc.forEach((val,i)=>ctx.lineTo(x(data.length+i),y(val)));
+    ctx.strokeStyle='#f5b942';ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(x(all.length-1),y(fc[fc.length-1]),4,0,7);ctx.fillStyle='#f5b942';ctx.fill();
+  }
+  draw();addEventListener('resize',draw);
+  const conf=[87.4,84.9,88.1,86.2],sigs=[['BULLISH ↑','up'],['NEUTRAL →','dn'],['BULLISH ↑','up'],['BULLISH ↑','up']];let n=0;
+  setInterval(()=>{n=(n+1)%conf.length;document.querySelector('#confTxt').textContent=conf[n].toFixed(1)+'%';
+    const s=sigs[n];const el=document.querySelector('#sigTxt');el.textContent=s[0];el.className=s[1]},4000);
+})();
+
+/* ============ TICKER ============ */
+const TKS=[
+  {s:'KSE-100',v:78420,d:2},{s:'EUR/USD',v:1.0842,d:4},{s:'GBP/USD',v:1.2718,d:4},
+  {s:'USD/JPY',v:149.62,d:2},{s:'USD/PKR',v:278.40,d:2},{s:'XAU/USD',v:2385.2,d:1},
+  {s:'BTC/USD',v:64210,d:0},{s:'OGDC',v:142.6,d:2},{s:'PPL',v:118.3,d:2},
+  {s:'LUCK',v:912.5,d:1},{s:'HBL',v:141.8,d:2},{s:'ENGRO',v:318.4,d:1},{s:'FFC',v:164.2,d:2}
+].map(t=>({...t,open:t.v}));
+function tkHTML(){return TKS.map(t=>{
+  const ch=(t.v-t.open)/t.open*100,up=ch>=0;
+  return '<span class="tk"><s>'+t.s+'</s><b>'+t.v.toLocaleString('en-US',{minimumFractionDigits:t.d,maximumFractionDigits:t.d})+'</b><i class="'+(up?'up':'dn')+'">'+(up?'▲':'▼')+' '+Math.abs(ch).toFixed(2)+'%</i></span>'
+}).join('')}
+function renderTk(){const h=tkHTML();document.querySelector('#ticker').innerHTML=h+h}
+renderTk();
+setInterval(()=>{TKS.forEach(t=>t.v*=1+(Math.random()-.5)*0.0012);renderTk()},2600);
+
+/* ============ FORECAST CHART ============ */
+const fcCv=$('#fcChart'),fctx=fcCv.getContext('2d');
+const CFG={
+  xau:{seed:555,trend:.28,cyc:11,amp:9,vol:6,scale:2380},
+  eur:{seed:777,trend:.0008,cyc:13,amp:.008,vol:.004,scale:1.08},
+  kse:{seed:999,trend:95,cyc:15,amp:1400,vol:800,scale:76000}
+};
+let curMkt='xau',prog=0;
+function buildData(cfg){
+  const R3=rng(cfg.seed),n=120,act=[];let v=cfg.scale;
+  for(let i=0;i<n;i++){v+=cfg.trend+Math.sin(i/cfg.cyc)*cfg.amp*.22+(R3()-.5)*cfg.vol;act.push(v)}
+  const R4=rng(cfg.seed*3),m=30,fc=[];let f=v;
+  for(let i=0;i<m;i++){f+=cfg.trend*1.05+Math.sin((n+i)/cfg.cyc)*cfg.amp*.22+(R4()-.5)*cfg.vol*.4;fc.push(f)}
+  let hits=0,tot=0,apErr=0;
+  for(let i=40;i<n-1;i++){const pred=act[i]+cfg.trend+Math.sin((i+1)/cfg.cyc)*cfg.amp*.22;
+    const realD=act[i+1]-act[i],predD=pred-act[i];tot++;if(realD*predD>0)hits++;apErr+=Math.abs((act[i+1]-pred)/act[i+1]);}
+  const acc=hits/tot*100,mape=apErr/tot*100,sh=Math.abs(cfg.trend/cfg.vol*Math.sqrt(252)*8);
+  return{act,fc,acc,mape,sh,vol:cfg.vol,scale:cfg.scale}
+}
+function drawFC(){
+  const d=Math.min(devicePixelRatio||1,2);fcCv.width=fcCv.clientWidth*d;fcCv.height=fcCv.clientHeight*d;fctx.setTransform(d,0,0,d,0,0);
+  const w=fcCv.clientWidth,h=fcCv.clientHeight,D=buildData(CFG[curMkt]);
+  const act=D.act,fc=D.fc,all=act.concat(fc);
+  let mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);const p=(mx-mn)*.12;mn-=p;mx+=p;
+  const px=36,py=14;
+  const y=v=>h-py-(v-mn)/(mx-mn)*(h-py*2),x=i=>px+i/(all.length-1)*(w-px-10);
+  fctx.clearRect(0,0,w,h);
+  fctx.strokeStyle='rgba(120,160,200,.09)';fctx.fillStyle='rgba(140,155,175,.65)';fctx.font='10px Segoe UI';
+  for(let i=0;i<=4;i++){const gy=py+(h-py*2)*i/4,val=mx-(mx-mn)*i/4;
+    fctx.beginPath();fctx.moveTo(px,gy);fctx.lineTo(w-10,gy);fctx.stroke();
+    fctx.fillText(val>=1000?(val/1000).toFixed(1)+'k':val.toFixed(val<10?3:1),2,gy+3)}
+  const nA=Math.max(2,Math.floor(act.length*prog));
+  /* confidence band */
+  const bandPct=D.vol/D.scale*6;
+  fctx.beginPath();
+  fctx.moveTo(x(act.length-1),y(act[act.length-1]));
+  fc.forEach((v,i)=>fctx.lineTo(x(act.length+i),y(v+fc[fc.length-1]*0))) ;
+  /* top edge */
+  fctx.beginPath();
+  fctx.moveTo(x(act.length-1),y(act[act.length-1]*(1+bandPct)));
+  fc.forEach((v,i)=>fctx.lineTo(x(act.length+i),y(v*(1+bandPct*(0.4+i/fc.length)))));
+  for(let i=fc.length-1;i>=0;i--)fctx.lineTo(x(act.length+i),y(fc[i]*(1-bandPct*(0.4+i/fc.length))));
+  fctx.closePath();const bg=fctx.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'rgba(245,185,66,.13)');bg.addColorStop(1,'rgba(245,185,66,.02)');
+  fctx.fillStyle=bg;fctx.fill();
+  /* actual line */
+  fctx.beginPath();for(let i=0;i<nA;i++){i?fctx.lineTo(x(i),y(act[i])):fctx.moveTo(x(i),y(act[i]))}
+  fctx.strokeStyle='#16e0a1';fctx.lineWidth=2.2;fctx.stroke();
+  const gr=fctx.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(22,224,161,.20)');gr.addColorStop(1,'rgba(22,224,161,0)');
+  fctx.lineTo(x(nA-1),h-py);fctx.lineTo(px,h-py);fctx.closePath();fctx.fillStyle=gr;fctx.fill();
+  /* forecast line */
+  if(prog>=1){
+    fctx.beginPath();fctx.setLineDash([7,6]);fctx.moveTo(x(act.length-1),y(act[act.length-1]));
+    fc.forEach((v,i)=>fctx.lineTo(x(act.length+i),y(v)));
+    fctx.strokeStyle='#f5b942';fctx.lineWidth=2.2;fctx.stroke();fctx.setLineDash([]);
+    fctx.beginPath();fctx.arc(x(all.length-1),y(fc[fc.length-1]),4.5,0,7);fctx.fillStyle='#f5b942';fctx.fill();
+  }
+  document.querySelector('#mAcc').textContent=D.acc.toFixed(1)+'%';
+  document.querySelector('#mMape').textContent=D.mape.toFixed(2)+'%';
+  document.querySelector('#mSharpe').textContent=Math.max(.4,Math.min(3.2,D.sh)).toFixed(2);
+}
+function animFC(){prog=0;
+  (function stepFn(){prog=Math.min(1,prog+.03);drawFC();if(prog<1)requestAnimationFrame(stepFn)})();
+}
+document.querySelector('#segBtns').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#segBtns button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  curMkt=b.dataset.mkt;animFC();
+});
+let fcStarted=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!fcStarted){fcStarted=true;animFC()}},{threshold:.25}).observe(document.querySelector('#ml'));
+addEventListener('resize',()=>{prog=1;drawFC()});
+
+/* ============ CONTACT FORM (mailto) ============ */
+document.querySelector('#ctForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.querySelector('#fName').value.trim(),em=document.querySelector('#fEmail').value.trim(),
+        s=document.querySelector('#fSub').value.trim()||('Portfolio Inquiry — '+n),
+        m=document.querySelector('#fMsg').value.trim();
+  const body=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\n\n'+m);
+  location.href='mailto:shekhalidataaihub@gmail.com?subject='+encodeURIComponent(s)+'&body='+body;
+});
+</script>
+</body>
+</html>
